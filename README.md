@@ -13,6 +13,13 @@ File and paste bytes moved from Supabase Storage to Cloudflare R2.
 Realtime sync was dropped; the client now refetches on window focus and polls every 30 seconds instead.
 Signed URLs were replaced by token-based share links served directly by the Worker.
 
+## Architecture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack-dark.png">
+  <img alt="Architecture of Minix: the Next.js app runs on Cloudflare Workers. It keeps folder, file and share metadata in Cloudflare D1 and file and paste bytes in Cloudflare R2. Clerk signs the owner in with Google, and visitors open share links without an account." src="docs/stack.png">
+</picture>
+
 ## Why I Built This
 
 Wanted to test Supabase on something real. It's Postgres with auth, storage, and realtime subscriptions bolted on. I wanted to see how far that gets you before you start fighting it.
